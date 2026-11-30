@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=88d6a532-7293-42c1-b8fe-c5534b9a177e
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungal Safe Products</title>
+<meta name="description" content="Make-up and skincare checked for fungal acne (Malassezia) triggers. Search, filter and download the full list.">
+<link rel="canonical" href="https://acnesafe.netlify.app/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fungal Safe Products">
+<meta property="og:title" content="Fungal Safe Products">
+<meta property="og:description" content="Make-up and skincare checked for fungal acne triggers. Search, filter and download the full list.">
+<meta property="og:url" content="https://acnesafe.netlify.app/">
+<meta property="og:image" content="https://acnesafe.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fungal Safe Products. Checked for fungal acne triggers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fungal Safe Products">
+<meta name="twitter:description" content="Make-up and skincare checked for fungal acne triggers. Search, filter and download the full list.">
+<meta name="twitter:image" content="https://acnesafe.netlify.app/og-image.png">
+<meta name="twitter:image:alt" content="Fungal Safe Products. Checked for fungal acne triggers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="data.json" as="fetch" type="application/json" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"></noscript>
+<style>
+:root{--ink:#1a1a1a;--mut:#555;--line:#d9d9d9;--bg:#fff;--safe:#2d5a1b;--safe-bg:#e3f1dc;--check:#7a4100;--check-bg:#fce8cc;--focus:#1a1a1a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border:2px solid var(--ink);border-radius:8px;z-index:9}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+h1{font-size:32px;line-height:1.2;margin:8px 0 6px}
+.sub{color:var(--mut);margin:0 0 8px}
+input,select,button{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:150px}
+.field label{font-size:16px;font-weight:700}
+#q{width:100%;min-height:50px;padding:10px 14px;border:2px solid #767676;border-radius:10px;background:#fff}
+select{width:100%;min-height:50px;padding:10px;border:2px solid #767676;border-radius:10px;background:#fff}
+.row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn-link{background:none;border:none;color:var(--safe);text-decoration:underline;text-underline-offset:3px;padding:0 4px;min-height:48px;cursor:pointer;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:6px}
+#more-filters{margin:4px 0 0;padding:4px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#more-filters[hidden]{display:none}
+.checks{display:grid;grid-template-columns:1fr;gap:0 18px;margin-top:10px}
+@media(min-width:560px){.checks{grid-template-columns:1fr 1fr}}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+.check input{width:24px;height:24px;margin:0;accent-color:var(--safe);flex:none}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin:18px 0 6px}
+.count{color:var(--ink);font-weight:700;margin:0}
+.copied{color:var(--safe);font-size:16px;min-height:1em}
+.empty{padding:16px 0;color:var(--mut)}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list>li{border-top:1px solid var(--line)}
+ul.list>li:last-child{border-bottom:1px solid var(--line)}
+.item>summary{list-style:none;cursor:pointer;padding:14px 4px;min-height:56px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary:hover .name{text-decoration:underline}
+.item[open]>summary{padding-bottom:8px}
+.name{display:block;font-weight:700}
+.meta{display:block;color:var(--mut);font-size:16px}
+.badge{display:inline-block;font-size:15px;font-weight:700;line-height:1.4;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.b-safe{background:var(--safe-bg);color:var(--safe)}
+.b-check{background:var(--check-bg);color:var(--check)}
+.body{padding:0 4px 18px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 12px;font-size:16px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.why{background:var(--check-bg);color:var(--check);padding:10px 14px;border-radius:8px;margin:0 0 14px;font-size:16px}
+.ing>summary{cursor:pointer;color:var(--safe);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.inci{font-size:15px;color:var(--ink);margin:4px 0 0;overflow-wrap:anywhere}
+.more{display:block;margin:20px auto;min-height:50px;padding:10px 26px;border:2px solid #767676;border-radius:10px;background:#fff;cursor:pointer;font-weight:700}
+.more[hidden]{display:none}
+.dl{margin:8px 0 0}
+h2{font-size:24px;line-height:1.3;margin:48px 0 10px}
+p{margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+th{white-space:nowrap}
+a{color:var(--safe);text-underline-offset:3px}
+.small{font-size:16px;color:var(--mut)}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<main class="wrap">
+<h1>Fungal Safe Products</h1>
+<p class="sub" id="sub">Make-up and skincare checked for fungal acne triggers.</p>
+<p class="small dl"><a href="Fungal_Safe_Products.xlsx" download>Download the full list (Excel, 3 MB)</a></p>
+
+<form id="filters" role="search" onsubmit="return false">
+ <div class="row">
+  <div class="field" style="flex-basis:100%">
+   <label for="q">Search</label>
+   <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Brand, product or ingredient" aria-describedby="q-hint">
+   <span class="sr" id="q-hint">Searches brand, product, type, key actives and the full ingredient list.</span>
+  </div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="cat">Category</label><select id="cat" name="cat"><option value="">All categories</option></select></div>
+  <div class="field"><label for="status">Status</label><select id="status" name="status"><option value="">Safe and Check</option><option value="Safe">Safe only</option><option value="Check">Check only</option></select></div>
+  <div class="field"><label for="tone">Undertone</label><select id="tone" name="tone"><option value="">Any undertone</option><option>Cool</option><option>Neutral</option><option>Warm</option><option>Olive</option></select></div>
+ </div>
+ <div class="tools">
+  <button type="button" class="btn-link" id="toggle" aria-expanded="false" aria-controls="more-filters">More filters</button>
+  <button type="button" class="btn-link" id="clear" hidden>Clear filters</button>
+ </div>
+ <div id="more-filters" hidden>
+  <div class="row">
+   <div class="field"><label for="range">Price range</label><select id="range" name="range"><option value="">Any price</option><option value="€">€ under €15</option><option value="€€">€€ €15 to €35</option><option value="€€€">€€€ over €35</option></select></div>
+   <div class="field"><label for="origin">Origin</label><select id="origin" name="origin"><option value="">Any origin</option></select></div>
+  </div>
+  <div class="checks">
+   <label class="check"><input type="checkbox" id="nofrag" name="nofrag"> Fragrance-free</label>
+   <label class="check"><input type="checkbox" id="noalc" name="noalc"> No drying alcohol</label>
+   <label class="check"><input type="checkbox" id="nosil" name="nosil"> Silicone-free</label>
+   <label class="check"><input type="checkbox" id="nl" name="nl"> Sold in the Netherlands</label>
+  </div>
+ </div>
+</form>
+
+<div class="bar">
+ <p class="count" id="count" role="status" aria-live="polite">Loading…</p>
+ <div class="tools"><button type="button" class="btn-link" id="copy">Copy link</button><span class="copied" id="copied" role="status" aria-live="polite"></span></div>
+</div>
+<ul class="list" id="results" role="list" aria-label="Products" tabindex="-1"></ul>
+<p class="empty" id="empty" hidden>No products match these filters. Try a shorter search or fewer filters.</p>
+<button type="button" class="more" id="loadmore" hidden>Show more</button>
+
+<h2 id="about">How to read this list</h2>
+<p><span class="badge b-safe">Safe</span> No known triggers in the ingredient list.</p>
+<p><span class="badge b-check">Check</span> No known triggers, but one ingredient is debated. Read "Why check" first.</p>
+<p>Each product's full ingredient list was checked against the ingredients that feed Malassezia, the yeast behind fungal acne. Ingredient lists come from INCIDecoder and from the brands.</p>
+
+<h2>Before you buy</h2>
+<p>Compare the ingredients on the pack with the list here. Formulas change and can differ per country.</p>
+<p>Safe does not mean a product suits your skin. Patch test new products.</p>
+<p>Price range: € is under €15, €€ is €15 to €35, €€€ is over €35.</p>
+<p>This list is not medical advice.</p>
+
+<h2>Ingredients to avoid</h2>
+<table><tbody>
+<tr><th scope="row">Avoid</th><td>Plant oils and butters (olive, coconut, shea, argan, jojoba)</td></tr>
+<tr><th scope="row">Avoid</th><td>Fatty acids and esters (stearic acid, isopropyl myristate, glyceryl stearate)</td></tr>
+<tr><th scope="row">Avoid</th><td>Polysorbates, plant waxes, lanolin, palmitoyl peptides</td></tr>
+<tr><th scope="row">Check</th><td>Fatty alcohols, ferments, coconut surfactants, PEG castor oil</td></tr>
+<tr><th scope="row">Usually fine</th><td>Silicones, mineral oil, squalane, caprylic/capric triglyceride, glycerin</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:12px">Based on Dobler et al. (2019), Cosmetics 6(3):45. Updated 21 November 2026.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var PAGE=40, ROWS=[], LIST=[], shown=0, ready=false;
+var SELECTS=["cat","status","range","origin","tone"], CHECKS=["nofrag","noalc","nosil","nl"], MORE=["range","origin"].concat(CHECKS);
+var TONES={Cool:/\bcool\b/i,Neutral:/\bneutral\b/i,Warm:/\bwarm\b/i,Olive:/\bolive\b/i};
+
+function load(){
+ return fetch("data.json",{credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
+load().then(function(d){
+ var col=new Intl.Collator("en",{sensitivity:"base",numeric:true});
+ ROWS=d.rows.map(function(r,i){
+  return {r:r,i:i,s:r.status==="Safe"?0:1,h:[r.brand,r.product,r.type,r.actives,r.inci].filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’.]/g,"")};
+ });
+ // Safe first, then Check; A to Z by brand, then product. Original position breaks ties.
+ ROWS.sort(function(a,b){return a.s-b.s||col.compare(a.r.brand||"",b.r.brand||"")||col.compare(a.r.product||"",b.r.product||"")||a.i-b.i});
+ $("sub").textContent=ROWS.length.toLocaleString("en")+" make-up and skincare products checked for fungal acne triggers.";
+ var cats=d.order||[];
+ cats.filter(function(c){return d.rows.some(function(r){return r.cat===c})}).forEach(function(c){addOpt("cat",c)});
+ d.rows.forEach(function(r){if(r.cat&&cats.indexOf(r.cat)<0){cats.push(r.cat);addOpt("cat",r.cat)}});
+ Array.from(new Set(d.rows.map(function(r){return r.origin}).filter(Boolean))).sort().forEach(function(o){addOpt("origin",o)});
+ readURL();
+ ready=true;
+ update(false);
+}).catch(function(){
+ $("count").textContent="Could not load the product list. Check your connection and reload the page.";
+});
+
+function addOpt(id,v){var o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)}
+
+function state(){
+ var s={q:$("q").value.trim()};
+ SELECTS.forEach(function(id){s[id]=$(id).value});
+ CHECKS.forEach(function(id){s[id]=$(id).checked});
+ return s;
+}
+function readURL(){
+ var p=new URLSearchParams(location.search);
+ $("q").value=p.get("q")||"";
+ SELECTS.forEach(function(id){
+  var v=p.get(id)||"", el=$(id);
+  el.value=Array.prototype.some.call(el.options,function(o){return o.value===v})?v:"";
+ });
+ CHECKS.forEach(function(id){$(id).checked=p.get(id)==="1"});
+ var s=state();
+ if(MORE.some(function(id){return s[id]}))setMore(true);
+}
+function writeURL(s){
+ var p=new URLSearchParams();
+ if(s.q)p.set("q",s.q);
+ SELECTS.forEach(function(id){if(s[id])p.set(id,s[id])});
+ CHECKS.forEach(function(id){if(s[id])p.set(id,"1")});
+ var qs=p.toString(), url=location.pathname+(qs?"?"+qs:"")+location.hash;
+ if(url!==location.pathname+location.search+location.hash)history.replaceState(null,"",url);
+ return qs;
+}
+
+function match(s){
+ var words=s.q?s.q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’.]/g,"").split(/\s+/):[], tone=s.tone?TONES[s.tone]:null;
+ return function(x){
+  var r=x.r;
+  for(var k=0;k<words.length;k++)if(x.h.indexOf(words[k])<0)return false;
+  if(s.cat&&r.cat!==s.cat)return false;
+  if(s.status&&r.status!==s.status)return false;
+  if(s.range&&r.range!==s.range)return false;
+  if(s.origin&&r.origin!==s.origin)return false;
+  if(tone&&!tone.test(r.undertones||""))return false;
+  if(s.nofrag&&r.fragrance!=="No")return false;
+  if(s.noalc&&/^yes/i.test(r.alcohol||""))return false;
+  if(s.nosil&&r.silicone_free!==true)return false;
+  if(s.nl&&/import only/i.test(r.where||""))return false;
+  return true;
+ };
+}
+
+function update(){
+ if(!ready)return;
+ var s=state();
+ var qs=writeURL(s);
+ $("clear").hidden=!qs;
+ LIST=ROWS.filter(match(s));
+ var n=LIST.length, total=ROWS.length;
+ $("count").textContent=qs?(n.toLocaleString("en")+" of "+total.toLocaleString("en")+" products"):(total.toLocaleString("en")+" products");
+ $("empty").hidden=n>0;
+ $("results").innerHTML="";
+ shown=0;
+ more(false);
+}
+function more(focus){
+ var start=shown, end=Math.min(shown+PAGE,LIST.length), html="";
+ for(var k=start;k<end;k++)html+=item(LIST[k].r,k);
+ $("results").insertAdjacentHTML("beforeend",html);
+ shown=end;
+ $("loadmore").hidden=shown>=LIST.length;
+ if(focus){var el=document.querySelector('[data-k="'+start+'"] > details > summary');if(el)el.focus()}
+}
+
+function safeURL(u){return /^https?:\/\//i.test(u||"")?u:""}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return "Open"}}
+function money(p){return typeof p==="number"?"€"+p.toFixed(2):String(p)}
+function item(r,k){
+ var frag=r.fragrance?(r.fragrance+(r.allergens?" ("+r.allergens+")":"")):(r.allergens||"");
+ var price=r.price!=null&&r.price!==""?money(r.price):"";
+ var rows=[
+  ["Type",r.type],["Category",r.cat],["Price",price],["Size",r.size],["Price range",r.range],
+  ["Where to buy",r.where],["Origin",r.origin],["Undertones",r.undertones],["Shade range",r.shades],
+  ["Fragrance",frag],["Drying alcohol",r.alcohol],["Base",r.base],["Silicone-free",r.silicone_free===true?"Yes":""],
+  ["Key actives",r.actives],["Active dose",r.quality],["Watch out",r.watch],["Finish",r.finish],["Coverage",r.coverage],
+  ["Tubing",r.tubing],["Waterproof",r.waterproof],["How checked",r.verified]
+ ].filter(function(x){return x[1]!=null&&x[1]!==""});
+ var dl=rows.map(function(x){return "<dt>"+x[0]+"</dt><dd>"+esc(x[1])+"</dd>"}).join("");
+ var src=safeURL(r.source), ssrc=safeURL(r.shade_source);
+ if(ssrc)dl+='<dt>Shade source</dt><dd><a href="'+esc(ssrc)+'" target="_blank" rel="noopener noreferrer">'+esc(host(ssrc))+'<span class="sr"> (opens in a new tab)</span></a></dd>';
+ if(src)dl+='<dt>Source</dt><dd><a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">'+esc(host(src))+'<span class="sr"> (opens in a new tab)</span></a></dd>';
+ var safe=r.status==="Safe";
+ var meta=[r.brand,r.type,r.range].filter(Boolean).map(esc).join(", ");
+ return '<li data-k="'+k+'"><details class="item"><summary><span><span class="name">'+esc(r.product)+'</span><span class="meta">'+meta+'</span></span>'+
+  '<span class="badge '+(safe?"b-safe":"b-check")+'">'+(safe?"Safe":"Check")+'</span></summary><div class="body">'+
+  (r.why?'<p class="why"><b>Why check:</b> '+esc(r.why)+'</p>':"")+
+  (dl?"<dl>"+dl+"</dl>":"")+
+  (r.inci?'<details class="ing"><summary>Show ingredients'+(r.n_ing?" ("+esc(r.n_ing)+")":"")+'</summary><p class="inci">'+esc(r.inci)+'</p></details>':"")+
+  "</div></details></li>";
+}
+
+function setMore(open){
+ $("more-filters").hidden=!open;
+ $("toggle").setAttribute("aria-expanded",String(open));
+ $("toggle").textContent=open?"Fewer filters":"More filters";
+}
+
+var timer;
+$("q").addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(update,150)});
+$("q").addEventListener("keydown",function(e){if(e.key==="Enter"){clearTimeout(timer);update()}});
+SELECTS.concat(CHECKS).forEach(function(id){$(id).addEventListener("change",update)});
+$("toggle").addEventListener("click",function(){setMore($("more-filters").hidden)});
+$("clear").addEventListener("click",function(){
+ $("q").value="";SELECTS.forEach(function(id){$(id).value=""});CHECKS.forEach(function(id){$(id).checked=false});
+ update();$("q").focus();
+});
+$("loadmore").addEventListener("click",function(){more(true)});
+
+var copyTimer;
+function copied(msg){$("copied").textContent=msg;clearTimeout(copyTimer);copyTimer=setTimeout(function(){$("copied").textContent=""},4000)}
+function fallbackCopy(text){
+ var t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";
+ document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ document.body.removeChild(t);return ok;
+}
+$("copy").addEventListener("click",function(){
+ clearTimeout(timer);update();
+ var url=location.href;
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(url).then(function(){copied("Link copied")},function(){copied(fallbackCopy(url)?"Link copied":"Copy this link from the address bar")});
+ }else copied(fallbackCopy(url)?"Link copied":"Copy this link from the address bar");
+});
+})();
+</script>
+</body>
+</html>
